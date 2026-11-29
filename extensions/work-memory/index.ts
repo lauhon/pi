@@ -77,6 +77,13 @@ export default function workMemory(pi: ExtensionAPI) {
 		if (!sessionDir) return Promise.resolve(undefined);
 		abort = new AbortController();
 		const signal = abort.signal;
+		// The writer outlives session replacement; the old ctx then throws on any access, so check abort first and never let UI calls escape.
+		const withUI = (fn: (ui: ExtensionContext["ui"]) => void) => {
+			if (signal.aborted) return;
+			try {
+				if (ctx.hasUI) fn(ctx.ui);
+			} catch {}
+		};
 		const config = loadConfig(root);
 		running = runWriter({
 			root,
@@ -87,20 +94,20 @@ export default function workMemory(pi: ExtensionAPI) {
 			signal,
 			complete: (model, system, prompt, s) => completeWith(ctx, model, system, prompt, s),
 			onProgress: (done, total) => {
-				if (ctx.hasUI && total > 1) ctx.ui.setStatus(STATUS_KEY, `work-memory ${done}/${total}`);
+				if (total > 1) withUI((ui) => ui.setStatus(STATUS_KEY, `work-memory ${done}/${total}`));
 			},
 		})
 			.then((report) => {
 				const msg = summarize(report) ?? (announceIdle ? (report.status === "locked" ? "work-memory: another pi window is updating" : "work-memory: nothing new") : undefined);
-				if (msg && ctx.hasUI && !signal.aborted) ctx.ui.notify(msg, report.failed ? "warning" : "info");
+				if (msg) withUI((ui) => ui.notify(msg, report.failed ? "warning" : "info"));
 				return report;
 			})
 			.catch((e: unknown) => {
-				if (ctx.hasUI && !signal.aborted) ctx.ui.notify(`work-memory failed: ${e instanceof Error ? e.message : String(e)}`, "error");
+				withUI((ui) => ui.notify(`work-memory failed: ${e instanceof Error ? e.message : String(e)}`, "error"));
 				return undefined;
 			})
 			.finally(() => {
-				if (ctx.hasUI && !signal.aborted) ctx.ui.setStatus(STATUS_KEY, "");
+				withUI((ui) => ui.setStatus(STATUS_KEY, ""));
 				running = undefined;
 			});
 		return running;
