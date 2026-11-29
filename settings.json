@@ -3,6 +3,7 @@
   "defaultProvider": "github-copilot",
   "defaultModel": "claude-opus-5.5",
   "defaultThinkingLevel": "medium",
+  "hideThinkingBlock": true,
   "showCacheMissNotices": true,
   "compaction": {
     "enabled": true,
