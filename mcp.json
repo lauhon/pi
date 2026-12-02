@@ -2,6 +2,10 @@
   "mcpServers": {
     "dps-intel": {
       "url": "https://dps-intel-mcp.eu-central-1.cep-production.redbullaws.com/mcp"
+    },
+    "blender": {
+      "command": "/Users/laurenz/.local/bin/blender-mcp",
+      "description": "Official Blender Lab MCP: run Python in a running Blender 5.3 (GUI add-on or `blender -b file.blend --command blender_mcp`), inspect scenes, render, read API docs."
     }
   }
 }
