@@ -7,7 +7,7 @@
   "showCacheMissNotices": true,
   "compaction": {
     "enabled": true,
-    "reserveTokens": 800000,
+    "reserveTokens": 600000,
     "keepRecentTokens": 30000
   },
   "steeringMode": "one-at-a-time",
