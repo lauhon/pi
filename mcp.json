@@ -13,6 +13,10 @@
         "clientName": "Claude Code"
       },
       "description": "Official Figma remote MCP: read and write Figma Design, FigJam and Slides files (use_figma, create_new_file, generate_diagram)."
+    },
+    "drawio": {
+      "url": "https://mcp.draw.io/mcp",
+      "description": "draw.io remote MCP: create and open diagrams"
     }
   }
 }
