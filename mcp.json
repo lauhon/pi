@@ -15,8 +15,8 @@
       "description": "Official Figma remote MCP: read and write Figma Design, FigJam and Slides files (use_figma, create_new_file, generate_diagram)."
     },
     "drawio": {
-      "url": "https://mcp.draw.io/mcp",
-      "description": "draw.io remote MCP: create and open diagrams"
+      "command": "~/.volta/bin/drawio-mcp",
+      "description": "Local draw.io MCP (@drawio/mcp via volta install @drawio/mcp): open diagrams in the browser editor, create .drawio files, read and replace single pages of local files, search shapes."
     }
   }
 }
